@@ -1,0 +1,61 @@
+{
+  "mrl_eye": {
+    "exists": true,
+    "root_dir": "D:\\1Repos\\CNN\\datasets\\mrl_eye",
+    "total_images": 84898,
+    "class_counts": {
+      "Closed": 41946,
+      "Open": 42952
+    },
+    "unique_subjects": 37,
+    "raw_split_counts": {
+      "test": {
+        "Closed": 8390,
+        "Open": 8591
+      },
+      "train": {
+        "Closed": 25167,
+        "Open": 25770
+      },
+      "val": {
+        "Closed": 8389,
+        "Open": 8591
+      }
+    },
+    "presplit_subject_overlap_train_test": 37,
+    "presplit_subject_overlap_train_val": 37,
+    "glasses_distribution": {
+      "No Glasses": 60897,
+      "With Glasses": 24001
+    },
+    "lighting_distribution": {
+      "Low Lighting": 53630,
+      "Good Lighting": 31268
+    }
+  },
+  "yawn_eye": {
+    "exists": true,
+    "root_dir": "D:\\1Repos\\CNN\\datasets\\yawn_eye",
+    "total_images": 2900,
+    "class_counts": {
+      "Open": 726,
+      "Closed": 726,
+      "yawn": 723,
+      "no_yawn": 725
+    },
+    "raw_split_counts": {
+      "test": {
+        "Open": 109,
+        "Closed": 109,
+        "yawn": 106,
+        "no_yawn": 109
+      },
+      "train": {
+        "Open": 617,
+        "Closed": 617,
+        "yawn": 617,
+        "no_yawn": 616
+      }
+    }
+  }
+}
