@@ -13,6 +13,7 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
+from src.alert_system import play_browser_chime
 from src.config import (
     ALERT_WAV_PATH, DATASET_SUMMARY_PATH, EVALUATION_RESULTS_PATH, FACE_LANDMARKER_MODEL_PATH,
     MRL_DATASET_DIR, PLOTS_DIR, STYLES_CSS_PATH, TRAINING_HISTORY_DIR, YAWN_CNN_PATH,
@@ -196,7 +197,8 @@ def live():
         a, b, c = st.columns(3)
         model = a.selectbox("Eye classifier", eyes, format_func=names.get)
         camera = b.number_input("Camera index", 0, 5, 0)
-        audio = c.toggle("Audio alerts", True, disabled=not ALERT_WAV_PATH.exists())
+        has_chime = ALERT_WAV_PATH.is_file()
+        audio = c.toggle("Audio alerts", has_chime, disabled=not has_chime)
         fusion = c.toggle("EAR / MAR guard", True, help="Use landmark geometry alongside CNN predictions.")
         eye = a.slider("Eye closure threshold", 0.30, 0.85, 0.50, 0.05)
         yawn = b.slider("Yawn threshold", 0.35, 0.85, 0.55, 0.05)
@@ -213,8 +215,8 @@ def live():
             start = True
         if start:
             control.button("Stop camera", icon=":material/stop_circle:", type="primary")
-        if st.button("Test sound", icon=":material/volume_up:", disabled=not audio or not ALERT_WAV_PATH.exists()):
-            st.audio(str(ALERT_WAV_PATH), autoplay=True)
+        if st.button("Test sound", icon=":material/volume_up:", disabled=start or not audio):
+            play_browser_chime(st.empty())
     feed, panel = st.columns([1.6, 1])
     screen, dashboard_box, inputs, sound = feed.empty(), panel.empty(), panel.empty(), st.empty()
     if not start:
@@ -264,8 +266,8 @@ def live():
                                                                     pred.mouth_preview], ["Left eye", "Right eye", "Face"]):
                             if image is not None:
                                 col.image(image, caption=label, width=80)
-                if pred.alert["triggered"] and audio and ALERT_WAV_PATH.exists():
-                    sound.audio(str(ALERT_WAV_PATH), autoplay=True)
+                if pred.alert["triggered"] and audio:
+                    audio = play_browser_chime(sound, pred.alert["alert_count"])
                 time.sleep(0.02)
     except Exception as exc:
         show_error(exc)

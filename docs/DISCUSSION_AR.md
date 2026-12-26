@@ -18,7 +18,7 @@
 | تصميم الشبكات | 25% | [cnn_model.py](../src/cnn_model.py#L14) و [transfer_learning.py](../src/transfer_learning.py#L28) | احتمال لكل صورة |
 | التدريب والتقييم | 20% | [train.py](../src/train.py#L100) و [evaluation.py](../src/evaluation.py#L60) | أوزان محفوظة ومقاييس من اختبار منفصل |
 | الرؤية والقرار | 25% | [face_detection.py](../src/face_detection.py#L125) و [eye_detection.py](../src/eye_detection.py#L92) و [process_frame](../src/drowsiness_detection.py#L132) و [temporal_analysis.py](../src/temporal_analysis.py#L60) | حالة مع السبب والوقت |
-| العرض والتجربة | 15% | [app.py](../app.py#L192) و [video_analysis.py](../src/video_analysis.py) و [alert_system.py](../src/alert_system.py#L35) | تنبيه أو تقرير وتصدير CSV |
+| العرض والتجربة | 15% | [app.py](../app.py#L193) و [video_analysis.py](../src/video_analysis.py) و [alert_system.py](../src/alert_system.py#L36) | تنبيه أو تقرير وتصدير CSV |
 
 للوصول السريع في VS Code استخدم `Ctrl+P` واكتب مثلًا `src/train.py:326`. جوه الملف استخدم `Ctrl+Shift+O` واكتب اسم الدالة. كل واحد يقدر يشرح مدخلات ومخرجات الجزء اللي قبله وبعده، ويجاوب عن المشروع كله.
 
@@ -208,7 +208,8 @@ python -m scripts.inspect_models yawn --layers
 | حساب النسبة بالوقت وفترة تهيئة 5 ثواني | عشر فريمات وقت رمشة أول التشغيل كانت ممكن تولّد إنذار مبكر | اختبار رمشة 60 FPS واختبار الفواصل غير المتساوية |
 | UNKNOWN وإعادة ضبط النافذة | اختفاء الوش كان بيظهر طبيعي، ومدة غيابه ممكن تكمل الغلقة | اختبار فقد الوجه والرجوع |
 | منع التقسيم غير الموثوق | الرجوع لتقسيم عشوائي عند نقص المعرّفات كان ممكن يخلط الأشخاص | [اختبارات التقسيم](../tests/test_splits.py) |
-| حفظ الموديلات في cache وتجهيز دالة الاستدلال | تجنب إعادة تحميل الشبكة على كل تفاعل | [load_predictor](../app.py#L138) واختيار موديل آخر |
+| حفظ الموديلات في cache وتجهيز دالة الاستدلال | تجنب إعادة تحميل الشبكة على كل تفاعل | [load_predictor](../app.py#L139) واختيار موديل آخر |
+| [تشغيل الإنذارات المتكررة](../src/alert_system.py#L101) | Streamlit كان بيوقف الجلسة عند تكرار نفس مشغّل الصوت. بنضيف رقم الإنذار لوصف الصوت `alt` عشان كل مرة يكون لها معرّف مختلف. لو إنشاء المشغّل فشل، تنبيهات الشاشة بتكمل | [اختبار ٣ إنذارات واختبار فشل الصوت](../tests/test_browser_alerts.py) |
 | فصل مصدر الفريمات عن التقرير | تجربة من غير كاميرا، وتنظيف الملف المؤقت ومعالجة الفيديو التالف | [اختبارات الفيديو والتوقيت](../tests/test_monitoring.py) وCSV |
 | عرض مدخل الوجه وفصل القياسات | المستخدم يشوف المدخل الفعلي ويفرق بين التقييم والقرار | صفحة Live monitoring وصفحة Model performance |
 

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import base64
+import logging
 import platform
 import threading
 import time
@@ -95,3 +96,18 @@ class AlertSystem:
             f'<source src="data:audio/wav;base64,{audio_b64}" type="audio/wav">'
             f"</audio>"
         )
+
+
+def play_browser_chime(slot, alert_count: int | None = None) -> bool:
+    """Render one browser alert without interrupting the camera on audio errors."""
+    # Streamlit includes alt in the autoplay player ID. Each event needs a
+    # distinct ID even when the WAV and the placeholder stay the same.
+    label = "Test warning chime" if alert_count is None else f"Drowsiness warning chime {alert_count}"
+    try:
+        slot.audio(str(ALERT_WAV_PATH), autoplay=True, alt=label)
+    except Exception:
+        logging.getLogger(__name__).exception("Unable to render the browser chime")
+        slot.warning("Audio unavailable. Visual alerts are still active." if alert_count is not None
+                     else "Unable to play the test sound. Check the alert file.")
+        return False
+    return True
