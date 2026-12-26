@@ -70,7 +70,7 @@ def unfreeze_top_layers(
     unfreeze_last_n: int = 30,
     fine_tune_lr: float = 1e-5,
 ) -> tf.keras.Model:
-    """Unfreeze the top N non-BatchNorm layers of the transfer-learning backbone for fine-tuning."""
+    """Unfreeze the last N backbone layers except BatchNorm, then recompile."""
     backbone = None
     for layer in model.layers:
         if backbone_name_substring.lower() in layer.name.lower() and isinstance(layer, tf.keras.Model):

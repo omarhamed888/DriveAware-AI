@@ -227,27 +227,20 @@ def make_leakage_free_mrl_splits(
     groups = np.array([r[2] for r in records])
 
     unique_groups = np.unique(groups)
-    if len(unique_groups) < 5:
-        # Fallback if non-standard filenames without subject prefixes
-        p_tr, p_tmp, y_tr, y_tmp, g_tr, g_tmp = train_test_split(
-            paths, labels, groups, test_size=val_ratio + test_ratio, stratify=labels, random_state=seed
-        )
-        rel_test = test_ratio / (val_ratio + test_ratio)
-        p_va, p_te, y_va, y_te, g_va, g_te = train_test_split(
-            p_tmp, y_tmp, g_tmp, test_size=rel_test, stratify=y_tmp, random_state=seed
-        )
-    else:
-        gss1 = GroupShuffleSplit(n_splits=1, test_size=val_ratio + test_ratio, random_state=seed)
-        train_idx, tmp_idx = next(gss1.split(paths, labels, groups))
-        p_tr, y_tr, g_tr = paths[train_idx], labels[train_idx], groups[train_idx]
-        p_tmp, y_tmp, g_tmp = paths[tmp_idx], labels[tmp_idx], groups[tmp_idx]
+    if len(unique_groups) < 3 or any(not SUBJECT_REGEX.match(Path(path).name) for path in paths):
+        raise ValueError("MRL training requires identifiable sXXXX_ subject prefixes and at least three subjects.")
+    if np.ceil(len(unique_groups) * (val_ratio + test_ratio)) < 2:
+        raise ValueError("Too few subjects for separate validation and test sets at the requested ratios.")
 
-        rel_test = test_ratio / (val_ratio + test_ratio)
-        gss2 = GroupShuffleSplit(n_splits=1, test_size=rel_test, random_state=seed + 1)
-        val_rel_idx, test_rel_idx = next(gss2.split(p_tmp, y_tmp, g_tmp))
-        p_va, y_va, g_va = p_tmp[val_rel_idx], y_tmp[val_rel_idx], g_tmp[val_rel_idx]
-        p_te, y_te, g_te = p_tmp[test_rel_idx], y_tmp[test_rel_idx], g_tmp[test_rel_idx]
-
+    gss1 = GroupShuffleSplit(n_splits=1, test_size=val_ratio + test_ratio, random_state=seed)
+    train_idx, tmp_idx = next(gss1.split(paths, labels, groups))
+    p_tr, y_tr, g_tr = paths[train_idx], labels[train_idx], groups[train_idx]
+    p_tmp, y_tmp, g_tmp = paths[tmp_idx], labels[tmp_idx], groups[tmp_idx]
+    rel_test = test_ratio / (val_ratio + test_ratio)
+    gss2 = GroupShuffleSplit(n_splits=1, test_size=rel_test, random_state=seed + 1)
+    val_rel_idx, test_rel_idx = next(gss2.split(p_tmp, y_tmp, g_tmp))
+    p_va, y_va, g_va = p_tmp[val_rel_idx], y_tmp[val_rel_idx], g_tmp[val_rel_idx]
+    p_te, y_te, g_te = p_tmp[test_rel_idx], y_tmp[test_rel_idx], g_tmp[test_rel_idx]
     return {
         "train": (p_tr.tolist(), y_tr.tolist(), sorted(set(g_tr.tolist()))),
         "val": (p_va.tolist(), y_va.tolist(), sorted(set(g_va.tolist()))),

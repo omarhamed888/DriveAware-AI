@@ -1,8 +1,7 @@
 """Temporal drowsiness analysis state machine for DriveAware AI.
 
 Tracks driver eye closure and yawning over real elapsed time (not raw frame counts)
-so short natural blinks never trigger false alarms and detection remains consistent
-across varying webcam frame rates.
+to filter brief closures and keep timing consistent across varying frame rates.
 """
 
 from __future__ import annotations
@@ -14,6 +13,7 @@ from typing import Deque, Dict, List, Tuple
 from .config import MonitoringConfig
 
 
+STATE_UNKNOWN = "UNKNOWN"
 STATE_NORMAL = "NORMAL"
 STATE_WARNING = "WARNING"
 STATE_DROWSY = "DROWSY"
@@ -66,16 +66,20 @@ class TemporalDrowsinessAnalyzer:
     ) -> TemporalSnapshot:
         """Advance temporal state using the current frame's classification results."""
         if not face_detected:
-            # Pause episode accumulation gracefully without throwing false alarms
-            self._prune_history(timestamp)
+            # An unobserved interval cannot be part of a blink or a sustained event.
+            self._eye_closed_start = self._yawn_start = None
+            self._yawn_counted_this_episode = False
+            self._prev_status = STATE_UNKNOWN
+            self._eye_history.clear()
+            self._yawn_history.clear()
             return TemporalSnapshot(
                 timestamp=timestamp,
-                status=STATE_NORMAL,
+                status=STATE_UNKNOWN,
                 risk_score=0.0,
                 closed_duration=0.0,
                 yawn_duration=0.0,
-                perclos=self._fraction(self._eye_history),
-                yawn_rate=self._fraction(self._yawn_history),
+                perclos=0.0,
+                yawn_rate=0.0,
                 blink_count=self.blink_count,
                 yawn_event_count=self.yawn_event_count,
                 drowsy_event_count=self.drowsy_event_count,
@@ -124,6 +128,10 @@ class TemporalDrowsinessAnalyzer:
         perclos = self._fraction(self._eye_history)
         yawn_rate = self._fraction(self._yawn_history)
 
+        # Let a few seconds accumulate before using the ratio for alerts.
+        # Otherwise one normal blink at startup could fill the entire window.
+        ready = timestamp - self._eye_history[0][0] >= min(5.0, cfg.window_seconds)
+
         # --- Determine driver monitoring state (ignore brief normal blinks) ---
         reasons: List[str] = []
         status = STATE_NORMAL
@@ -131,7 +139,7 @@ class TemporalDrowsinessAnalyzer:
         if closed_duration >= cfg.eye_drowsy_seconds:
             status = STATE_DROWSY
             reasons.append(f"Eyes closed for {closed_duration:.1f}s")
-        elif perclos >= cfg.perclos_drowsy and len(self._eye_history) >= 10:
+        elif perclos >= cfg.perclos_drowsy and ready:
             status = STATE_DROWSY
             reasons.append(f"High eye-closure ratio (PERCLOS {perclos * 100:.0f}%)")
         elif yawn_duration >= cfg.yawn_drowsy_seconds:
@@ -145,15 +153,15 @@ class TemporalDrowsinessAnalyzer:
             elif yawn_duration >= cfg.yawn_warning_seconds:
                 status = STATE_WARNING
                 reasons.append(f"Sustained yawning ({yawn_duration:.1f}s)")
-            elif perclos >= cfg.perclos_warning and len(self._eye_history) >= 10:
+            elif perclos >= cfg.perclos_warning and ready:
                 status = STATE_WARNING
                 reasons.append(f"Elevated closure ratio (PERCLOS {perclos * 100:.0f}%)")
 
         if not reasons:
             if 0.0 < closed_duration <= cfg.blink_max_seconds:
-                reasons.append("Normal blink detected (ignored)")
+                reasons.append("Brief eye closure")
             else:
-                reasons.append("Driver alert and attentive")
+                reasons.append("No sustained fatigue signs")
 
         if status == STATE_DROWSY and self._prev_status != STATE_DROWSY:
             self.drowsy_event_count += 1
@@ -162,7 +170,7 @@ class TemporalDrowsinessAnalyzer:
                 "type": "DROWSY",
                 "reason": "; ".join(reasons),
             })
-        elif status == STATE_WARNING and self._prev_status == STATE_NORMAL:
+        elif status == STATE_WARNING and self._prev_status in (STATE_NORMAL, STATE_UNKNOWN):
             self.events.append({
                 "time_s": round(timestamp, 2),
                 "type": "WARNING",
@@ -173,7 +181,7 @@ class TemporalDrowsinessAnalyzer:
 
         # --- Smooth, interpretable risk score (0–100) ---
         eye_component = min(1.0, max(0.0, (closed_duration - cfg.blink_max_seconds) / max(0.3, cfg.eye_drowsy_seconds - cfg.blink_max_seconds))) * 60.0
-        perclos_component = min(1.0, perclos / max(0.1, cfg.perclos_drowsy)) * 25.0
+        perclos_component = min(1.0, perclos / max(0.1, cfg.perclos_drowsy)) * 25.0 if ready else 0.0
         yawn_component = min(1.0, yawn_duration / max(0.5, cfg.yawn_drowsy_seconds)) * 30.0
         risk_score = float(min(100.0, max(0.0, eye_component + perclos_component + yawn_component)))
 
@@ -193,13 +201,21 @@ class TemporalDrowsinessAnalyzer:
 
     def _prune_history(self, timestamp: float) -> None:
         cutoff = timestamp - self.config.window_seconds
-        while self._eye_history and self._eye_history[0][0] < cutoff:
-            self._eye_history.popleft()
-        while self._yawn_history and self._yawn_history[0][0] < cutoff:
-            self._yawn_history.popleft()
+        for history in (self._eye_history, self._yawn_history):
+            # Keep the sample in effect at the left edge of the window.
+            while len(history) > 1 and history[1][0] <= cutoff:
+                history.popleft()
 
-    @staticmethod
-    def _fraction(history: Deque[Tuple[float, bool]]) -> float:
-        if not history:
+    def _fraction(self, history: Deque[Tuple[float, bool]]) -> float:
+        """Integrate each observation until the next, even at uneven frame rates."""
+        end = history[-1][0]
+        start = max(history[0][0], end - self.config.window_seconds)
+        if end <= start:
             return 0.0
-        return sum(1 for _, flag in history if flag) / len(history)
+        active = 0.0
+        prev, flag = history[0]
+        for ts, next_flag in list(history)[1:]:
+            if flag:
+                active += ts - max(start, prev)
+            prev, flag = ts, next_flag
+        return active / (end - start)

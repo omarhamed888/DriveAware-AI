@@ -71,7 +71,7 @@ def preprocess_eye_array(
         clahe = _create_clahe(clip_limit=2.0, tile_grid_size=(4, 4))
         resized = clahe.apply(resized)
 
-    # Mild denoise preserves eyelid creases while reducing IR/webcam sensor grain
+    # Replicate one luminance channel for three-channel network inputs.
     rgb_aligned = cv2.merge([resized, resized, resized])
 
     if normalize:
@@ -85,7 +85,7 @@ def preprocess_yawn_array(
     is_bgr: bool = True,
     normalize: bool = True,
 ) -> np.ndarray:
-    """Preprocess a mouth / lower-face image for the yawning CNN classifier.
+    """Preprocess a padded face or fallback mouth crop for the yawning CNN classifier.
 
     Preserves color cues (lips, inner mouth cavity darkness, teeth) while normalizing
     brightness via YCrCb luminance equalization for robustness across car lighting.

@@ -208,7 +208,7 @@ def train_mobilenetv2_eye(splits: dict, head_epochs: int, finetune_epochs: int, 
     # Stage 2: Fine-tune top 30 layers with low learning rate
     h2_dict = None
     if finetune_epochs > 0:
-        print("\n[Stage 2] Fine-tuning top 30 non-BN layers of MobileNetV2 (lr=1e-5)...")
+        print("\n[Stage 2] Fine-tuning last 30 backbone layers except BatchNorm of MobileNetV2 (lr=1e-5)...")
         model = unfreeze_top_layers(model, "mobilenetv2", unfreeze_last_n=30, fine_tune_lr=1e-5)
         h2 = model.fit(train_ds, validation_data=val_ds, epochs=finetune_epochs, callbacks=_make_callbacks(MOBILENETV2_EYE_PATH, patience=2))
         h2_dict = h2.history
@@ -358,8 +358,8 @@ def train_yawn_cnn(yawn_info: dict, epochs: int, batch_size: int = 32):
     print(f"\n[Stage 1] Training Yawn head ({head_epochs} epochs)...")
     h1 = model.fit(train_ds, validation_data=val_ds, epochs=head_epochs, callbacks=_make_callbacks(YAWN_CNN_PATH, patience=3))
 
-    # Stage 2: Fine-tune top 30 non-BN layers
-    print(f"\n[Stage 2] Fine-tuning top 30 non-BN layers ({ft_epochs} epochs, lr=2e-5)...")
+    # Stage 2: Fine-tune last 30 backbone layers except BatchNorm
+    print(f"\n[Stage 2] Fine-tuning last 30 backbone layers except BatchNorm ({ft_epochs} epochs, lr=2e-5)...")
     model = unfreeze_top_layers(model, "mobilenetv2", unfreeze_last_n=30, fine_tune_lr=2e-5)
     h2 = model.fit(train_ds, validation_data=val_ds, epochs=ft_epochs, callbacks=_make_callbacks(YAWN_CNN_PATH, patience=4))
 

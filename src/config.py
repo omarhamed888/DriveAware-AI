@@ -37,7 +37,7 @@ TRAINING_HISTORY_DIR = MODELS_DIR / "histories"
 # Image & model settings
 # ---------------------------------------------------------------------------
 EYE_IMG_SIZE = (96, 96)       # Shared size compatible with Custom CNN, MobileNetV2, EfficientNetB0
-YAWN_IMG_SIZE = (128, 128)    # Mouth / lower-face crop resolution for yawning classifier
+YAWN_IMG_SIZE = (128, 128)    # Padded face crop resolution for yawning classifier
 CHANNELS = 3                  # 3-channel (grayscale stacked to RGB for eye IR-to-RGB alignment)
 
 EYE_CLASS_NAMES = ["Closed", "Open"]      # Binary: 0 = Closed/Sleepy, 1 = Open/Awake

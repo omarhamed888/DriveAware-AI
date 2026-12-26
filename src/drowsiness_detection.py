@@ -23,7 +23,7 @@ from .config import (
 from .data_preprocessing import preprocess_eye_array, preprocess_yawn_array
 from .eye_detection import ExtractedRegions, extract_eye_and_mouth_regions
 from .face_detection import FaceDetector, FaceResult
-from .temporal_analysis import STATE_DROWSY, STATE_NORMAL, STATE_WARNING, TemporalDrowsinessAnalyzer, TemporalSnapshot
+from .temporal_analysis import STATE_DROWSY, STATE_UNKNOWN, STATE_WARNING, TemporalDrowsinessAnalyzer, TemporalSnapshot
 
 
 AVAILABLE_EYE_MODEL_PATHS: Dict[str, Tuple[str, Path]] = {
@@ -83,7 +83,6 @@ class DrowsinessDetectorEngine:
         self.yawn_model = yawn_model
         self.use_yawn_model = use_yawn_model
 
-        self.face_detector = FaceDetector(prefer_mediapipe=True, auto_download=True)
         self.temporal = TemporalDrowsinessAnalyzer(self.config)
         self.alerts = AlertSystem(
             cooldown_seconds=self.config.alert_cooldown_seconds,
@@ -92,6 +91,7 @@ class DrowsinessDetectorEngine:
 
         if self.eye_model is None or (self.use_yawn_model and self.yawn_model is None):
             self._load_models_from_disk()
+        self.face_detector = FaceDetector(prefer_mediapipe=True, auto_download=False)
 
     def _load_models_from_disk(self) -> None:
         import tensorflow as tf
@@ -143,9 +143,9 @@ class DrowsinessDetectorEngine:
         face: Optional[FaceResult] = self.face_detector.detect(frame_bgr)
         if face is None:
             snapshot = self.temporal.update(ts, eyes_closed=False, is_yawning=False, face_detected=False)
-            alert = self.alerts.update(STATE_NORMAL, now=ts, play_local_audio=False)
+            alert = self.alerts.update(STATE_UNKNOWN, now=ts, play_local_audio=False)
             if draw_overlay:
-                self._draw_hud(annotated, None, None, "Unknown", 0.0, "Unknown", 0.0, snapshot)
+                self._draw_hud(annotated, None, None, "Unknown", "Unknown", snapshot)
             return FramePrediction(
                 annotated_bgr=annotated,
                 face_detected=False,
@@ -192,11 +192,11 @@ class DrowsinessDetectorEngine:
                 if regions.ear > self.config.ear_closed_threshold + 0.07 and eye_closed_prob < 0.85:
                     eyes_closed = False
                     eye_state = "Open"
-                    eye_confidence = max(0.5, 1.0 - eye_closed_prob)
+                    eye_confidence = 1.0 - eye_closed_prob
                 elif regions.ear < self.config.ear_closed_threshold - 0.04 and eye_closed_prob > 0.35:
                     eyes_closed = True
                     eye_state = "Closed"
-                    eye_confidence = max(eye_closed_prob, 0.65)
+                    eye_confidence = eye_closed_prob
         else:
             eye_closed_prob = 0.0
             eye_state = "Unknown"
@@ -218,9 +218,6 @@ class DrowsinessDetectorEngine:
             if fx2 - fx1 >= 24 and fy2 - fy1 >= 24:
                 face_for_yawn = frame_bgr[fy1:fy2, fx1:fx2]
 
-        if regions.mouth_crop is not None:
-            mouth_prev = cv2.cvtColor(cv2.resize(regions.mouth_crop, (96, 96)), cv2.COLOR_BGR2RGB)
-
         if face_for_yawn is not None:
             proc_m = preprocess_yawn_array(face_for_yawn, img_size=YAWN_IMG_SIZE, is_bgr=True, normalize=True)
         elif regions.mouth_crop is not None:
@@ -229,6 +226,7 @@ class DrowsinessDetectorEngine:
             proc_m = None
 
         if self.yawn_model is not None and proc_m is not None:
+            mouth_prev = (proc_m * 255).astype(np.uint8)
             # Model outputs P(Yawn) because class 0 = No Yawn, class 1 = Yawn
             yawn_prob = float(self.yawn_model(np.expand_dims(proc_m, axis=0), training=False).numpy()[0, 0])
             is_yawning = yawn_prob >= self.config.yawn_threshold
@@ -246,11 +244,13 @@ class DrowsinessDetectorEngine:
             yawn_confidence = 0.0
 
         # --- Temporal analysis & alert state ---
-        snapshot = self.temporal.update(ts, eyes_closed=eyes_closed, is_yawning=is_yawning, face_detected=True)
+        snapshot = self.temporal.update(ts, eyes_closed=eyes_closed, is_yawning=is_yawning, face_detected=eye_state != "Unknown")
+        if eye_state == "Unknown":
+            snapshot.reasons = ["Eyes unavailable"]
         alert = self.alerts.update(snapshot.status, now=ts, play_local_audio=play_local_audio)
 
         if draw_overlay:
-            self._draw_hud(annotated, face, regions, eye_state, eye_confidence, yawn_state, yawn_confidence, snapshot)
+            self._draw_hud(annotated, face, regions, eye_state, yawn_state, snapshot)
 
         return FramePrediction(
             annotated_bgr=annotated,
@@ -273,6 +273,8 @@ class DrowsinessDetectorEngine:
 
     @staticmethod
     def _status_color_bgr(status: str) -> Tuple[int, int, int]:
+        if status == STATE_UNKNOWN:
+            return (130, 115, 100)
         if status == STATE_DROWSY:
             return (68, 68, 239)     # Red
         if status == STATE_WARNING:
@@ -285,9 +287,7 @@ class DrowsinessDetectorEngine:
         face: Optional[FaceResult],
         regions: Optional[ExtractedRegions],
         eye_state: str,
-        eye_conf: float,
         yawn_state: str,
-        yawn_conf: float,
         snapshot: TemporalSnapshot,
     ) -> None:
         """Render clean automotive-style HUD overlays onto the BGR frame."""
@@ -307,24 +307,21 @@ class DrowsinessDetectorEngine:
                 m_bgr = (11, 158, 245) if yawn_state == "Yawn" else (246, 130, 59)  # Amber / Blue
                 cv2.rectangle(frame, (regions.mouth_bbox[0], regions.mouth_bbox[1]), (regions.mouth_bbox[2], regions.mouth_bbox[3]), m_bgr, 2)
 
-        # Semi-transparent top status banner
-        overlay = frame.copy()
-        cv2.rectangle(overlay, (0, 0), (w, 48), (15, 23, 42), -1)
-        cv2.addWeighted(overlay, 0.72, frame, 0.28, 0, frame)
-
-        # Status pill
-        cv2.rectangle(frame, (12, 9), (146, 39), status_bgr, -1)
-        cv2.putText(frame, snapshot.status, (24, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.65, (255, 255, 255), 2, cv2.LINE_AA)
-
-        info_text = f"Eyes: {eye_state} ({eye_conf*100:.0f}%)  |  Mouth: {yawn_state} ({yawn_conf*100:.0f}%)  |  Risk: {snapshot.risk_score:.0f}%"
-        cv2.putText(frame, info_text, (162, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.54, (235, 242, 252), 1, cv2.LINE_AA)
-
+        # Use short ASCII labels that fit even on portrait recordings.
+        if w < 100 or h < 90:
+            return
+        label = snapshot.status
+        if snapshot.status == STATE_UNKNOWN:
+            label = "NO FACE" if face is None else "NO EYES"
         if snapshot.status == STATE_DROWSY:
-            cv2.rectangle(frame, (0, 0), (w - 1, h - 1), (68, 68, 239), 6)
-            banner_w = min(w - 40, 520)
-            bx1 = (w - banner_w) // 2
-            cv2.rectangle(frame, (bx1, h - 62), (bx1 + banner_w, h - 18), (40, 40, 210), -1)
-            cv2.putText(frame, "DROWSINESS DETECTED — TAKE A BREAK!", (bx1 + 20, h - 33), cv2.FONT_HERSHEY_SIMPLEX, 0.68, (255, 255, 255), 2, cv2.LINE_AA)
+            cv2.rectangle(frame, (0, 0), (w - 1, h - 1), status_bgr, 5)
+            if w > 380:
+                label += "  /  TAKE A BREAK"
+        scale = min(0.66, w / 240, h / 210)
+        width, height = cv2.getTextSize(label, cv2.FONT_HERSHEY_SIMPLEX, scale, 2)[0]
+        cv2.rectangle(frame, (8, 8), (width + 28, height + 26), (28, 19, 10), -1)
+        cv2.putText(frame, label, (18, height + 16), cv2.FONT_HERSHEY_SIMPLEX,
+                    scale, (255, 255, 255), 2, cv2.LINE_AA)
 
     def close(self) -> None:
         self.face_detector.close()

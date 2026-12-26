@@ -26,7 +26,7 @@ from sklearn.metrics import (
 
 from .config import EVALUATION_RESULTS_PATH, PLOTS_DIR
 
-# Automotive dark-navy visual palette matching the Streamlit dashboard
+# Dark palette used by the archived training plots
 BG_DARK = "#0A1120"
 PANEL_DARK = "#111B2E"
 TEXT_LIGHT = "#E6EDF7"

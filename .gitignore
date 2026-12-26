@@ -17,3 +17,10 @@ Thumbs.db
 *.tmp
 temp_*.mp4
 temp_*.avi
+
+# Local browser captures and checks
+.impeccable/review/
+
+# Local course package and sample files
+submission/
+assets/demo/
