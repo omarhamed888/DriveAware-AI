@@ -1,295 +1,170 @@
-/* DriveAware AI — Dark Navy Automotive Monitoring Dashboard CSS */
-
 :root {
-  --bg-deep: #060b16;
-  --bg-navy: #0b1324;
-  --bg-card: #101b33;
-  --bg-card-hover: #152442;
-  --border-subtle: rgba(56, 189, 248, 0.16);
-  --border-strong: rgba(34, 211, 238, 0.42);
-  --accent-cyan: #22d3ee;
-  --accent-blue: #3b82f6;
-  --text-primary: #f1f5f9;
-  --text-secondary: #94a3b8;
-  --status-normal: #10b981;
-  --status-warning: #f59e0b;
-  --status-drowsy: #ef4444;
+  --ink: #12203a;
+  --muted: #56667f;
+  --line: #dfe5ef;
+  --blue: #2259df;
+  --soft: #ebf1ff;
+  --paper: #fff;
+  --green: #097154;
+  --radius: 16px;
 }
+::selection {background: #c5d8ff; color: var(--ink)}
+.stApp {font-variant-numeric: tabular-nums; caret-color: var(--blue)}
+.stApp :is(button, a, [tabindex]):focus-visible {outline: 3px solid #537dec; outline-offset: 3px}
+.stApp [data-testid="stHeader"] {background: transparent; height: 0}
+[data-testid="stToolbar"]:not(:has([data-testid="stExpandSidebarButton"])) {display: none}
+.stApp header[data-testid="stHeader"] {height: 0}
+.stApp [data-testid="stExpandSidebarButton"] {position: fixed; top: 5px; left: 10px; width: 44px; height: 44px; background: #fff; color: var(--blue)}
+.stApp:has([data-testid="stExpandSidebarButton"]) [data-testid="stMainBlockContainer"] {padding-top: 59px}
+.stApp [data-testid="stButtonGroup"] button {min-height: 44px}
+.stApp [data-testid="stPageLink"] a :is(p,span) {color: inherit !important}
+.stApp [data-testid="stPageLink"] a [data-testid="stIconMaterial"] {font-size: 20px}
+.stApp [data-testid="stCaptionContainer"] p, .stApp [data-testid="stImageCaption"] {color: var(--muted) !important}
+.stApp [data-testid="stSidebarContent"] {padding: 0}
+.stApp [data-testid="stSidebar"] [data-testid="stSidebarUserContent"] {padding: 16px 10px 12px}
+.stApp [data-testid="stSidebarCollapseButton"] {position: absolute; top: -8px; right: -7px}
+.stApp [data-testid="stSidebarCollapseButton"] button {min-width: 36px; min-height: 40px}
 
-/* Global canvas */
-.stApp {
-  background: radial-gradient(circle at 12% 0%, #0f1e3a 0%, #080f1f 45%, #050912 100%);
-  color: var(--text-primary);
-  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+.stApp [data-testid="stMainBlockContainer"] {
+  padding: 32px clamp(22px, 3.2vw, 60px) 60px;
+  max-width: 1440px;
 }
-
-/* Keep header sleek & unobtrusive */
-header[data-testid="stHeader"] {
-  background: rgba(6, 11, 22, 0.65);
-  backdrop-filter: blur(10px);
+[data-testid="stMainBlockContainer"] > [data-testid="stVerticalBlock"] {gap: 22px}
+.stApp [data-testid="stVerticalBlockBorderWrapper"] {border-radius: var(--radius)}
+.stApp :is(.st-key-curves,.st-key-systems), .stApp [data-testid="stVerticalBlock"][data-border="true"] {
+  background: var(--paper); border-radius: var(--radius); padding: 22px 24px;
 }
-
-/* Sidebar styling */
-section[data-testid="stSidebar"] {
-  background: linear-gradient(180deg, #091122 0%, #060c18 100%);
-  border-right: 1px solid var(--border-subtle);
+.stApp .stHtml :is(h1,h2), .stApp h3 {color: var(--ink); padding: 0; margin: 0; letter-spacing: -.03em; font-weight: 800}
+.stApp .stHtml h1 {font-size: 29px; line-height: 1.3}
+.stApp .stHtml h2, .stApp h3 {font-size: 19px; line-height: 1.4}
+.stApp .stHtml .symbol {
+  display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  font: 400 23px/1 "Material Symbols Rounded"; letter-spacing: normal;
+  font-variation-settings: 'FILL' 0, 'wght' 400;
 }
-
-section[data-testid="stSidebar"] .stRadio > div {
-  gap: 0.35rem;
+.stApp .stButton button, .stApp .stDownloadButton button {min-height: 44px; border-radius: 10px}
+.stApp :is(.stButton, .stDownloadButton) p {font-size: 14px; font-weight: 700}
+.stApp [data-testid="stPageLink"] a {min-height: 44px; color: var(--blue); border-radius: 10px}
+.stApp [data-testid="stPageLink"] p {font-size: 14px; font-weight: 700}
+.stApp [data-testid="stCaptionContainer"] p {color: var(--muted); font-size: 14px}
+.stApp [data-testid="stImage"] img {border-radius: 12px}
+.stApp .stHtml small {display: block; color: var(--muted); font-size: 13px; font-weight: 500}
+.stApp [data-testid="stSidebar"] {border-right: 1px solid var(--line)}
+@media(min-width: 992px) {
+  .stApp [data-testid="stSidebar"]:has([data-testid="stSidebarCollapseButton"]) {width: 268px; max-width: 268px}
 }
-
-section[data-testid="stSidebar"] .stRadio label {
-  background: rgba(16, 27, 51, 0.72);
-  border: 1px solid rgba(56, 189, 248, 0.14);
-  border-radius: 10px;
-  padding: 0.55rem 0.85rem;
-  width: 100%;
-  transition: all 0.18s ease;
+.stApp [data-testid="stSidebarHeader"] {height: 0; padding: 0; min-height: 0; position: relative; top: 16px; z-index: 3}
+[data-testid="stSidebarUserContent"] > div > [data-testid="stVerticalBlock"] {gap: 5px; min-height: calc(100dvh - 52px)}
+.brand {display: flex; align-items: center; gap: 10px; padding: 0 8px 15px; font-size: 21px; font-weight: 800; letter-spacing: -.04em; white-space: nowrap}
+.brand b {color: var(--blue); font-weight: 800}
+.group {font-weight: 750; font-size: 11.5px; letter-spacing: .105em; text-transform: uppercase; color: #62728b; padding: 26px 14px 8px}
+.stApp [data-testid="stSidebar"] [data-testid="stPageLink"] a {color: #45546e; min-height: 47px; padding: 10px 14px; gap: 12px}
+.stApp [data-testid="stSidebar"] [data-testid="stPageLink"] a:hover {background: #f3f6fb}
+.stApp [data-testid="stSidebar"] .st-key-active [data-testid="stPageLink"] a {background: var(--soft); color: var(--blue)}
+.stApp [data-testid="stSidebar"] .st-key-active [data-testid="stPageLink"] a span {font-variation-settings: "FILL" 1}
+[data-testid="stSidebarUserContent"] [data-testid="stElementContainer"]:has(.local) {margin-top: auto}
+.local {border-top: 1px solid var(--line); display: flex; align-items: center; gap: 12px; margin: 30px 5px 0; padding: 20px 8px 6px; font-size: 14px; font-weight: 700}
+.local .symbol {color: var(--muted)}
+.title, .file, .pair {display: flex; align-items: center; justify-content: space-between; gap: 10px}
+.health {display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; white-space: nowrap}
+.health::before {content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor}
+.ok {color: var(--green)}
+.ok::before {background: #12a779}
+.missing {color: #b0490a}
+.title .health {padding: 7px 13px; border-radius: 24px; background: #e1f6ed}
+.title .missing {background: #fff1df}
+.stApp .st-key-drive {
+  background: #040d21 url('/app/static/drive.jpg') center 54%/cover no-repeat;
+  border-radius: var(--radius); padding: clamp(28px, 2.65vw, 48px) clamp(24px, 3.2vw, 58px);
+  gap: 24px; justify-content: center;
 }
-
-section[data-testid="stSidebar"] .stRadio label p,
-section[data-testid="stSidebar"] .stRadio label div,
-section[data-testid="stSidebar"] .stRadio label span {
-  color: #e2e8f0 !important;
-  font-weight: 600 !important;
+.st-key-drive .stHtml .intro h2 {color: white; font-size: clamp(34px, 3.1vw, 49px); line-height: 1.1; letter-spacing: -.036em}
+.st-key-drive .stHtml .intro p {color: #e0e8f8; font-size: 15px; font-weight: 500; max-width: min(43%, 415px); margin: 14px 0 0; line-height: 1.6}
+.st-key-drive .st-key-actions {gap: 12px}
+.st-key-drive .st-key-actions [data-testid="stPageLink"] a {
+  padding: 9px 17px; gap: 9px; background: #122039cc; color: white;
+  border: 1px solid #8a98b0; transition: background-color .16s ease-out;
 }
-
-section[data-testid="stSidebar"] .stRadio label[data-checked="true"],
-section[data-testid="stSidebar"] .stRadio label:has(input:checked) {
-  background: linear-gradient(135deg, rgba(34, 211, 238, 0.18), rgba(59, 130, 246, 0.18));
-  border-color: var(--border-strong);
+.st-key-drive .st-key-actions [data-testid="stPageLink"] a[href$="live"] {background: var(--blue); border-color: var(--blue)}
+.st-key-drive .st-key-actions [data-testid="stPageLink"] a:hover {background: #234692}
+.st-key-drive .st-key-actions [data-testid="stPageLink"] a:focus-visible {outline-color: white}
+.readings {display: flex; background: white; padding: 23px 0; border-radius: var(--radius); border: 1px solid var(--line)}
+.reading {display: flex; align-items: center; gap: clamp(12px,1.3vw,22px); flex: 1; padding: 0 clamp(16px,2.2vw,40px); color: #485972; font-size: 14px; font-weight: 650}
+.reading + .reading {border-left: 1px solid var(--line)}
+.reading strong {display: block; font-weight: 800; font-size: clamp(27px,2.15vw,38px); color: var(--ink); letter-spacing: -.035em; margin: 3px 0; line-height: 1.25}
+.tile {width: 50px; height: 50px; border-radius: 14px; display: grid; place-items: center; flex-shrink: 0; background: var(--soft); color: var(--blue)}
+.stApp .tile .symbol {font-size: 27px}
+.reading:nth-child(2) .tile {background: #e0f6f2; color: #087d70}
+.reading:nth-child(3) .tile {background: #f1eaff; color: #7542d2}
+.st-key-plothead {justify-content: space-between}
+.st-key-plothead [data-testid="stElementContainer"]:has(h2) {width: fit-content; flex: auto}
+.st-key-plothead [data-baseweb="select"] * {font-size: 14px}
+.st-key-systems h2 {padding-top: 5px !important}
+.file {min-height: 53px; justify-content: flex-start; font-weight: 650; font-size: 14px; border-bottom: 1px solid #edf0f6}
+.file .health {margin-left: auto}
+.file .symbol {color: #677b99}
+.st-key-systems [data-testid="stPageLink"] a {padding-left: 0; gap: 7px}
+.standby {background: #091429; color: #c5d0e7; display: grid; justify-items: center; align-content: center; text-align: center; min-height: clamp(220px,32vw,480px); padding: 22px; border-radius: var(--radius); gap: 9px}
+.stApp .standby .symbol {font-size: 42px}
+.standby strong {font-size: 23px; color: white}
+.signal {background: #e8edf6; color: #42536f; padding: 16px; border-radius: 12px}
+.signal strong {font-size: 24px}
+.NORMAL {background: #dbf7eb; color: #056147}
+.WARNING {background: #fff0d1; color: #89410a}
+.DROWSY {background: #b51e31; color: white}
+.pair {padding: 10px 2px; border-bottom: 1px solid var(--line); font-size: 14px}
+@media(max-width: 1199px) {
+  .reading {padding: 0 14px; gap: 11px}
+  .tile {width: 40px; height: 40px}
+  .stApp .st-key-drive {background-position: 65% center}
+  .stApp :is(.st-key-curves,.st-key-systems) {padding: 18px}
 }
-
-section[data-testid="stSidebar"] .stRadio label:hover {
-  background: var(--bg-card-hover);
-  border-color: var(--border-subtle);
+@media(max-width: 1040px) {
+  .st-key-drive .stHtml .intro p {max-width: 310px}
+  .stApp .st-key-drive {background-image: linear-gradient(90deg,#020919 0%,#020919aa 40%,transparent 68%),url('/app/static/drive.jpg')}
+  .reading {align-items: flex-start}
+  .file {font-size: 13px; gap: 4px}
+  .file .health {font-size: 12px}
 }
-
-/* Brand block in sidebar */
-.brand-box {
-  padding: 0.9rem 1rem 1.05rem 1rem;
-  margin-bottom: 1rem;
-  border-radius: 14px;
-  background: linear-gradient(135deg, rgba(34, 211, 238, 0.12), rgba(59, 130, 246, 0.08));
-  border: 1px solid var(--border-subtle);
+@media(min-width: 801px) and (max-width: 990px) {
+  .reading .tile {display: none}
+  .stApp .st-key-systems .file .symbol {display: none}
+  .stApp .st-key-systems .file {flex-wrap: wrap}
+  .stApp .st-key-drive {background-position: 58% center}
 }
-.brand-title {
-  font-size: 1.25rem;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  color: var(--text-primary);
-  margin: 0;
+@media(max-width: 800px) {
+  .stApp [data-testid="stMainBlockContainer"] {padding: 52px 16px 36px}
+  [data-testid="stMainBlockContainer"] > [data-testid="stVerticalBlock"] {gap: 16px}
+  .stApp .stHtml h1 {font-size: 23px}
+  .title .health {font-size: 11px; padding: 6px 9px}
+  .readings {flex-direction: column; padding: 0 17px}
+  .reading {align-items: center; padding: 14px 0; gap: 14px}
+  .reading > div {flex: 1; display: grid; grid-template-columns: 1fr auto; align-items: center}
+  .reading strong {grid-column: 2; grid-row: 1 / 3; font-size: 23px}
+  .reading + .reading {border: 0; border-top: 1px solid var(--line)}
+  .reading small {font-size: 12px}
 }
-.brand-title span {
-  color: var(--accent-cyan);
+@media(max-width: 620px) {
+  .stApp .st-key-drive {
+    padding: 22px 18px 135px; gap: 16px;
+    background: linear-gradient(180deg,#040c1e 53%,transparent 77%),url('/app/static/drive.jpg') 83% bottom / auto 53% no-repeat #040c1e;
+  }
+  .st-key-drive .stHtml .intro h2 {font-size: 32px}
+  .st-key-drive .stHtml .intro p {max-width: 100%; margin-top: 10px; font-size: 14px}
+  .st-key-drive .st-key-actions {gap: 8px}
+  .st-key-drive .st-key-actions [data-testid="stPageLink"] a {padding: 8px 9px; gap: 5px}
+  .st-key-drive .st-key-actions [data-testid="stPageLink"] p {font-size: 13px}
+  .st-key-plothead {flex-wrap: wrap}
+  .stApp :is(.st-key-curves,.st-key-systems) {padding: 15px}
 }
-.brand-sub {
-  font-size: 0.76rem;
-  color: var(--text-secondary);
-  margin-top: 0.2rem;
+@media(max-width: 380px) {
+  .st-key-actions [data-testid="stPageLink"] a > span:first-child {display: none}
+  .st-key-drive .st-key-actions [data-testid="stPageLink"] a {padding: 8px 7px}
+  .st-key-drive .stHtml .intro h2 {font-size: 27px}
+  .st-key-drive .st-key-actions {row-gap: 9px !important}
+  .title {flex-wrap: wrap}
+  .reading .tile {display: none}
 }
-
-/* Hero banner */
-.hero-card {
-  background: linear-gradient(125deg, rgba(16, 29, 56, 0.95) 0%, rgba(11, 20, 39, 0.95) 60%, rgba(14, 116, 144, 0.22) 100%);
-  border: 1px solid var(--border-subtle);
-  border-radius: 18px;
-  padding: 1.8rem 2rem;
-  margin-bottom: 1.35rem;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
-}
-.hero-badge {
-  display: inline-block;
-  font-size: 0.72rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.09em;
-  color: var(--accent-cyan);
-  background: rgba(34, 211, 238, 0.11);
-  border: 1px solid rgba(34, 211, 238, 0.3);
-  border-radius: 999px;
-  padding: 0.28rem 0.78rem;
-  margin-bottom: 0.75rem;
-}
-.hero-title {
-  font-size: 2.15rem;
-  font-weight: 800;
-  letter-spacing: -0.025em;
-  color: #ffffff;
-  margin: 0 0 0.45rem 0;
-}
-.hero-desc {
-  color: #cbd5e1;
-  font-size: 0.98rem;
-  line-height: 1.55;
-  max-width: 780px;
-  margin: 0;
-}
-
-/* Metric & Feature cards */
-.da-card {
-  background: linear-gradient(180deg, rgba(17, 29, 53, 0.92), rgba(12, 21, 39, 0.92));
-  border: 1px solid var(--border-subtle);
-  border-radius: 14px;
-  padding: 1.15rem 1.25rem;
-  height: 100%;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
-}
-.da-card-label {
-  font-size: 0.75rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.07em;
-  color: var(--text-secondary);
-  margin-bottom: 0.35rem;
-}
-.da-card-value {
-  font-size: clamp(1.22rem, 1.48vw, 1.55rem);
-  font-weight: 800;
-  color: var(--text-primary);
-  line-height: 1.15;
-  white-space: nowrap;
-}
-.da-card-sub {
-  font-size: 0.80rem;
-  color: #93c5fd;
-  margin-top: 0.3rem;
-}
-
-.feature-title {
-  font-size: 1.0rem;
-  font-weight: 700;
-  color: var(--text-primary);
-  margin: 0 0 0.32rem 0;
-}
-.feature-text {
-  font-size: 0.86rem;
-  color: var(--text-secondary);
-  line-height: 1.48;
-  margin: 0;
-}
-
-/* Section heading */
-.section-title {
-  font-size: 1.18rem;
-  font-weight: 700;
-  color: var(--text-primary);
-  margin: 1.2rem 0 0.7rem 0;
-  padding-bottom: 0.35rem;
-  border-bottom: 1px solid var(--border-subtle);
-}
-
-/* Status pills */
-.status-banner {
-  border-radius: 14px;
-  padding: 0.95rem 1.25rem;
-  font-weight: 700;
-  font-size: 1.02rem;
-  letter-spacing: 0.02em;
-  text-align: center;
-  margin-bottom: 0.85rem;
-}
-.status-normal {
-  background: rgba(16, 185, 129, 0.14);
-  border: 1px solid rgba(16, 185, 129, 0.45);
-  color: #6ee7b7;
-}
-.status-warning {
-  background: rgba(245, 158, 11, 0.15);
-  border: 1px solid rgba(245, 158, 11, 0.5);
-  color: #fcd34d;
-}
-.status-drowsy {
-  background: rgba(239, 68, 68, 0.22);
-  border: 1px solid rgba(239, 68, 68, 0.72);
-  color: #fca5a5;
-  box-shadow: 0 0 22px rgba(239, 68, 68, 0.28);
-}
-
-/* Pill badges */
-.pill-ready {
-  display: inline-block;
-  padding: 0.18rem 0.62rem;
-  border-radius: 999px;
-  font-size: 0.72rem;
-  font-weight: 700;
-  background: rgba(16, 185, 129, 0.16);
-  color: #6ee7b7;
-  border: 1px solid rgba(16, 185, 129, 0.35);
-}
-.pill-missing {
-  display: inline-block;
-  padding: 0.18rem 0.62rem;
-  border-radius: 999px;
-  font-size: 0.72rem;
-  font-weight: 700;
-  background: rgba(245, 158, 11, 0.15);
-  color: #fcd34d;
-  border: 1px solid rgba(245, 158, 11, 0.35);
-}
-
-/* Risk bar */
-.risk-track {
-  width: 100%;
-  height: 12px;
-  background: #0d1729;
-  border: 1px solid var(--border-subtle);
-  border-radius: 999px;
-  overflow: hidden;
-  margin-top: 0.45rem;
-}
-.risk-fill {
-  height: 100%;
-  border-radius: 999px;
-  transition: width 0.2s ease;
-}
-
-/* Streamlit buttons */
-.stButton > button {
-  background: linear-gradient(135deg, #0284c7, #2563eb);
-  color: #ffffff;
-  border: 1px solid rgba(56, 189, 248, 0.35);
-  border-radius: 10px;
-  font-weight: 600;
-  transition: all 0.16s ease;
-}
-.stButton > button:hover {
-  border-color: var(--accent-cyan);
-  box-shadow: 0 0 14px rgba(34, 211, 238, 0.25);
-}
-
-/* Team card */
-.team-card {
-  background: rgba(16, 27, 51, 0.85);
-  border: 1px solid var(--border-subtle);
-  border-radius: 12px;
-  padding: 1rem 1.1rem;
-  text-align: center;
-}
-.team-role {
-  font-size: 0.76rem;
-  color: var(--accent-cyan);
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-.team-name {
-  font-size: 1.0rem;
-  font-weight: 700;
-  color: var(--text-primary);
-  margin: 0.28rem 0 0.15rem 0;
-}
-.team-id {
-  font-size: 0.78rem;
-  color: var(--text-secondary);
-}
-
-/* Tabs */
-button[data-baseweb="tab"] {
-  color: var(--text-secondary);
-  font-weight: 600;
-}
-button[data-baseweb="tab"][aria-selected="true"] {
-  color: var(--accent-cyan);
+@media(prefers-reduced-motion: reduce) {
+  .st-key-drive .st-key-actions a {transition: none !important}
 }

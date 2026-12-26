@@ -1,0 +1,327 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-26T15:10:19.908Z",
+  "title": "DriveAware AI",
+  "extensions": {
+    "colorMeta": {
+      "blue": {
+        "role": "primary",
+        "displayName": "Cobalt",
+        "tonalRamp": [
+          "oklch(15% 0.2123 263.63)",
+          "oklch(26% 0.2123 263.63)",
+          "oklch(38% 0.2123 263.63)",
+          "oklch(49% 0.2123 263.63)",
+          "oklch(61% 0.2123 263.63)",
+          "oklch(72% 0.2123 263.63)",
+          "oklch(84% 0.2123 263.63)",
+          "oklch(95% 0.2123 263.63)"
+        ]
+      },
+      "soft": {
+        "role": "primary",
+        "displayName": "Pale blue",
+        "tonalRamp": [
+          "oklch(15% 0.0199 267.29)",
+          "oklch(26% 0.0199 267.29)",
+          "oklch(38% 0.0199 267.29)",
+          "oklch(49% 0.0199 267.29)",
+          "oklch(61% 0.0199 267.29)",
+          "oklch(72% 0.0199 267.29)",
+          "oklch(84% 0.0199 267.29)",
+          "oklch(95% 0.0199 267.29)"
+        ]
+      },
+      "validation": {
+        "role": "secondary",
+        "displayName": "Validation teal",
+        "tonalRamp": [
+          "oklch(15% 0.1049 183.12)",
+          "oklch(26% 0.1049 183.12)",
+          "oklch(38% 0.1049 183.12)",
+          "oklch(49% 0.1049 183.12)",
+          "oklch(61% 0.1049 183.12)",
+          "oklch(72% 0.1049 183.12)",
+          "oklch(84% 0.1049 183.12)",
+          "oklch(95% 0.1049 183.12)"
+        ]
+      },
+      "green": {
+        "role": "secondary",
+        "displayName": "File green",
+        "tonalRamp": [
+          "oklch(15% 0.0975 166.99)",
+          "oklch(26% 0.0975 166.99)",
+          "oklch(38% 0.0975 166.99)",
+          "oklch(49% 0.0975 166.99)",
+          "oklch(61% 0.0975 166.99)",
+          "oklch(72% 0.0975 166.99)",
+          "oklch(84% 0.0975 166.99)",
+          "oklch(95% 0.0975 166.99)"
+        ]
+      },
+      "ready": {
+        "role": "secondary",
+        "displayName": "Mint",
+        "tonalRamp": [
+          "oklch(15% 0.0251 168.24)",
+          "oklch(26% 0.0251 168.24)",
+          "oklch(38% 0.0251 168.24)",
+          "oklch(49% 0.0251 168.24)",
+          "oklch(61% 0.0251 168.24)",
+          "oklch(72% 0.0251 168.24)",
+          "oklch(84% 0.0251 168.24)",
+          "oklch(95% 0.0251 168.24)"
+        ]
+      },
+      "missing": {
+        "role": "secondary",
+        "displayName": "Missing file amber",
+        "tonalRamp": [
+          "oklch(15% 0.1492 44.66)",
+          "oklch(26% 0.1492 44.66)",
+          "oklch(38% 0.1492 44.66)",
+          "oklch(49% 0.1492 44.66)",
+          "oklch(61% 0.1492 44.66)",
+          "oklch(72% 0.1492 44.66)",
+          "oklch(84% 0.1492 44.66)",
+          "oklch(95% 0.1492 44.66)"
+        ]
+      },
+      "danger": {
+        "role": "secondary",
+        "displayName": "Drowsy red",
+        "tonalRamp": [
+          "oklch(15% 0.1838 21.41)",
+          "oklch(26% 0.1838 21.41)",
+          "oklch(38% 0.1838 21.41)",
+          "oklch(49% 0.1838 21.41)",
+          "oklch(61% 0.1838 21.41)",
+          "oklch(72% 0.1838 21.41)",
+          "oklch(84% 0.1838 21.41)",
+          "oklch(95% 0.1838 21.41)"
+        ]
+      },
+      "canvas": {
+        "role": "neutral",
+        "displayName": "Cool gray",
+        "tonalRamp": [
+          "oklch(15% 0.0057 264.53)",
+          "oklch(26% 0.0057 264.53)",
+          "oklch(38% 0.0057 264.53)",
+          "oklch(49% 0.0057 264.53)",
+          "oklch(61% 0.0057 264.53)",
+          "oklch(72% 0.0057 264.53)",
+          "oklch(84% 0.0057 264.53)",
+          "oklch(95% 0.0057 264.53)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "White paper",
+        "tonalRamp": [
+          "oklch(15% 0.0000 0.00)",
+          "oklch(26% 0.0000 0.00)",
+          "oklch(38% 0.0000 0.00)",
+          "oklch(49% 0.0000 0.00)",
+          "oklch(61% 0.0000 0.00)",
+          "oklch(72% 0.0000 0.00)",
+          "oklch(84% 0.0000 0.00)",
+          "oklch(95% 0.0000 0.00)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Navy",
+        "tonalRamp": [
+          "oklch(15% 0.0535 261.83)",
+          "oklch(26% 0.0535 261.83)",
+          "oklch(38% 0.0535 261.83)",
+          "oklch(49% 0.0535 261.83)",
+          "oklch(61% 0.0535 261.83)",
+          "oklch(72% 0.0535 261.83)",
+          "oklch(84% 0.0535 261.83)",
+          "oklch(95% 0.0535 261.83)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Slate",
+        "tonalRamp": [
+          "oklch(15% 0.0445 259.22)",
+          "oklch(26% 0.0445 259.22)",
+          "oklch(38% 0.0445 259.22)",
+          "oklch(49% 0.0445 259.22)",
+          "oklch(61% 0.0445 259.22)",
+          "oklch(72% 0.0445 259.22)",
+          "oklch(84% 0.0445 259.22)",
+          "oklch(95% 0.0445 259.22)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "tonalRamp": [
+          "oklch(15% 0.0150 260.73)",
+          "oklch(26% 0.0150 260.73)",
+          "oklch(38% 0.0150 260.73)",
+          "oklch(49% 0.0150 260.73)",
+          "oklch(61% 0.0150 260.73)",
+          "oklch(72% 0.0150 260.73)",
+          "oklch(84% 0.0150 260.73)",
+          "oklch(95% 0.0150 260.73)"
+        ]
+      },
+      "dusk": {
+        "role": "neutral",
+        "displayName": "Dusk overlay",
+        "tonalRamp": [
+          "oklch(15% 0.0517 261.24 / 0.8)",
+          "oklch(26% 0.0517 261.24 / 0.8)",
+          "oklch(38% 0.0517 261.24 / 0.8)",
+          "oklch(49% 0.0517 261.24 / 0.8)",
+          "oklch(61% 0.0517 261.24 / 0.8)",
+          "oklch(72% 0.0517 261.24 / 0.8)",
+          "oklch(84% 0.0517 261.24 / 0.8)",
+          "oklch(95% 0.0517 261.24 / 0.8)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Panorama heading"
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Page heading"
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Section heading"
+      },
+      "reading": {
+        "displayName": "Reading",
+        "purpose": "Tabular result"
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Action or link"
+      },
+      "detail": {
+        "displayName": "Detail",
+        "purpose": "Test set or unit"
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "action-hover",
+        "value": "background-color .16s ease-out",
+        "purpose": "Panorama links only. Disable for reduced motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "narrow",
+        "value": "380px"
+      },
+      {
+        "name": "phone",
+        "value": "620px"
+      },
+      {
+        "name": "drawer",
+        "value": "767px"
+      },
+      {
+        "name": "readings",
+        "value": "800px"
+      },
+      {
+        "name": "tablet",
+        "value": "990px"
+      },
+      {
+        "name": "sidebar",
+        "value": "992px"
+      },
+      {
+        "name": "crop",
+        "value": "1040px"
+      },
+      {
+        "name": "compact",
+        "value": "1199px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Live monitoring",
+      "kind": "button",
+      "refersTo": "live-link",
+      "description": "Open the webcam controls.",
+      "html": "<div class=\"ds-dusk\"><button type=\"button\" class=\"ds-live-link\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"><path d=\"M3 5h13v14H3zM16 10l5-4v12l-5-4z\"/></svg>Live monitoring</button></div>",
+      "css": ".ds-dusk{background:#040d21;padding:16px;border-radius:16px}.ds-live-link{font:700 14px Manrope,sans-serif;color:white;background:var(--blue,#2259df);border:1px solid var(--blue,#2259df);border-radius:10px;padding:9px 17px;display:inline-flex;gap:9px;align-items:center;min-height:44px;transition:background-color .16s ease-out}.ds-live-link:hover{background:#234692}.ds-live-link:focus-visible{outline:3px solid white;outline-offset:3px}@media(prefers-reduced-motion:reduce){.ds-live-link{transition:none}}"
+    },
+    {
+      "name": "Analyze video",
+      "kind": "button",
+      "refersTo": "video-link",
+      "description": "Open the upload or sample options.",
+      "html": "<div class=\"ds-dusk\"><button type=\"button\" class=\"ds-video-link\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"><path d=\"M5 2h9l5 5v15H5zM14 2v5h5M12 18v-8m-4 4 4-4 4 4\"/></svg>Analyze video</button></div>",
+      "css": ".ds-dusk{background:#040d21;padding:16px;border-radius:16px}.ds-video-link{font:700 14px Manrope,sans-serif;color:white;background:#122039cc;border:1px solid #8a98b0;border-radius:10px;padding:9px 17px;display:inline-flex;gap:9px;align-items:center;min-height:44px;transition:background-color .16s ease-out}.ds-video-link:hover{background:#234692}.ds-video-link:focus-visible{outline:3px solid white;outline-offset:3px}@media(prefers-reduced-motion:reduce){.ds-video-link{transition:none}}"
+    },
+    {
+      "name": "Current page",
+      "kind": "nav",
+      "refersTo": "current-page",
+      "description": "The selected route stays visible in the sidebar.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#dashboard\" aria-current=\"page\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"><path d=\"M3 3h8v10H3zM15 3h6v6h-6zM3 17h8v4H3zM15 13h6v8h-6z\"/></svg>Dashboard</a><a href=\"#live\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"><path d=\"M3 5h13v14H3zM16 10l5-4v12l-5-4z\"/></svg>Live monitoring</a></nav>",
+      "css": ".ds-nav a{display:flex;align-items:center;gap:12px;padding:10px 14px;min-height:27px;border-radius:10px;font:700 14px Manrope,sans-serif;text-decoration:none;color:#45546e}.ds-nav a:hover{background:#f3f6fb}.ds-nav a[aria-current]{color:var(--blue,#2259df);background:var(--soft,#ebf1ff)}.ds-nav a:focus-visible{outline:3px solid #537dec;outline-offset:3px}"
+    },
+    {
+      "name": "File readiness",
+      "kind": "chip",
+      "refersTo": "file-status",
+      "description": "Summarize local file availability.",
+      "html": "<span class=\"ds-files\">Model files ready</span> <span class=\"ds-files ds-missing\">Missing files</span>",
+      "css": ".ds-files{display:inline-flex;gap:8px;align-items:center;padding:7px 13px;border-radius:24px;background:#e1f6ed;color:var(--green,#097154);font:700 13px Manrope,sans-serif}.ds-files:before{content:\"\";width:7px;height:7px;background:#12a779;border-radius:50%}.ds-missing{color:#b0490a;background:#fff1df}.ds-missing:before{background:currentColor}"
+    },
+    {
+      "name": "Test readings",
+      "kind": "card",
+      "refersTo": "readings",
+      "description": "Results from the dashboard snapshot.",
+      "html": "<div class=\"ds-results\"><div>Eye accuracy<strong>95.50%</strong><small>MobileNetV2 · MRL test</small></div><div>Yawn accuracy<strong>90.23%</strong><small>Yawn CNN · Yawn-Eye test</small></div></div>",
+      "css": ".ds-results{display:flex;flex-wrap:wrap;gap:18px 0;padding:23px 0;border:1px solid var(--line,#dfe5ef);border-radius:var(--radius,16px);background:var(--paper,#fff);font:650 14px Manrope,sans-serif;color:#485972;font-variant-numeric:tabular-nums}.ds-results div{flex:1 1 155px;padding:0 16px}.ds-results div+div{border-left:1px solid var(--line,#dfe5ef)}.ds-results strong{display:block;font:800 clamp(27px,2.15vw,38px)/1.25 Manrope,sans-serif;color:var(--ink,#12203a);letter-spacing:-.035em;margin:3px 0}.ds-results small{font:500 13px Manrope,sans-serif;color:var(--muted,#56667f)}"
+    },
+    {
+      "name": "Training history",
+      "kind": "input",
+      "refersTo": "model-select",
+      "description": "Choose the model shown by the chart.",
+      "html": "<select class=\"ds-model\" aria-label=\"Training history\"><option>MobileNetV2</option><option>Custom CNN</option><option>Yawn CNN</option></select>",
+      "css": ".ds-model{width:168px;background:var(--paper,#fff);color:var(--ink,#12203a);font:14px Manrope,sans-serif;border:1px solid var(--line,#dfe5ef);padding:9px;border-radius:8px}.ds-model:hover{border-color:var(--muted,#56667f)}.ds-model:focus-visible{outline:3px solid #537dec;outline-offset:3px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Automotive Test Report",
+    "overview": "The presenter can start a demonstration from the same page an evaluator uses to check the evidence. One dusk road photograph frames the choice of webcam or video.\n\nBelow it, a quiet report gives each reading a name, a value and a source. Fine dividers keep related results together.",
+    "keyCharacteristics": [
+      "One wide panorama with two clear actions",
+      "White paper, navy text and thin rules",
+      "Tabular figures with test labels and units"
+    ],
+    "rules": [],
+    "dos": [
+      "Do name the classifier and test set beside each accuracy.",
+      "Do keep the sample option reachable without a webcam."
+    ],
+    "donts": [
+      "Don't present image accuracy as validation for road use.",
+      "Don't use the panorama as a prediction frame."
+    ]
+  }
+}

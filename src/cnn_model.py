@@ -21,7 +21,7 @@ def build_custom_eye_cnn(
 
     Architecture:
       - Optional on-GPU/CPU Keras data augmentation (active only during training).
-      - 4 convolutional blocks: Conv2D -> BatchNorm -> ReLU -> Conv2D/MaxPool -> Dropout.
+      - Five convolution layers in four blocks with three pooling stages.
       - GlobalAveragePooling2D keeps parameter count low and enables sharp Grad-CAM heatmaps.
       - Dense classification head with Dropout and sigmoid output (P(Open Eye)).
     """
