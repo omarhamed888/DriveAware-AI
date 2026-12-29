@@ -13,7 +13,7 @@ University students presenting a CNN project and evaluators following a live dem
 Show how eye state and yawning, measured over time, produce a fatigue warning. Make the measurements, limitations and evaluation evidence easy to inspect.
 
 ## Operating Context
-A local Streamlit session on the presenter's laptop. The workflow includes webcam monitoring, short recorded videos, exports, model comparison, dataset inspection and project credits. English UI follows the repository.
+A local FastAPI + React application on the presenter's laptop. The workflow includes webcam monitoring, short recorded videos, exports, model comparison, dataset inspection and project credits. English UI follows the repository.
 
 ## Capabilities and Constraints
 MediaPipe locates a single face with OpenCV fallback. Keras classifies eyes and padded face regions. Local files supply models, plots and evaluation data. The webcam belongs to the server computer. This is an academic prototype without real-world driving validation.

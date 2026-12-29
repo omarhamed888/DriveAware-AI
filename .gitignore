@@ -24,3 +24,6 @@ temp_*.avi
 # Local course package and sample files
 submission/
 assets/demo/
+
+frontend/node_modules/
+frontend/dist/

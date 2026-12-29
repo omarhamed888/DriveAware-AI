@@ -19,7 +19,6 @@ ASSETS_DIR = ROOT_DIR / "assets"
 NOTEBOOKS_DIR = ROOT_DIR / "notebooks"
 
 ALERT_WAV_PATH = ASSETS_DIR / "alert.wav"
-STYLES_CSS_PATH = ASSETS_DIR / "styles.css"
 FACE_LANDMARKER_MODEL_PATH = MODELS_DIR / "face_landmarker.task"
 
 # Saved Keras model paths

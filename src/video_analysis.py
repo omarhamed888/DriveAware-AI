@@ -12,8 +12,8 @@ from .config import ASSETS_DIR, YAWN_DATASET_DIR
 from .temporal_analysis import STATE_DROWSY, STATE_WARNING, STATE_UNKNOWN
 
 SAMPLES = YAWN_DATASET_DIR / "dataset_new" / "test"
-# The course ZIP can carry two stills without creating a partial training dataset.
-PACKAGED_STILLS = (ASSETS_DIR / "demo/1007.jpg", ASSETS_DIR / "demo/105.jpg")
+# Bundled sample montage crops provide a fallback without creating a partial dataset.
+PACKAGED_STILLS = (ASSETS_DIR / "demo/awake.jpg", ASSETS_DIR / "demo/yawn.jpg")
 DEMO_STILLS = (SAMPLES / "no_yawn/1007.jpg", SAMPLES / "yawn/105.jpg")
 if not all(path.is_file() for path in DEMO_STILLS):
     DEMO_STILLS = PACKAGED_STILLS
@@ -32,7 +32,7 @@ class VideoResult:
 
 
 def demo_frames():
-    """Two test stills on an explicit five-second illustrative timeline."""
+    """Two example stills on an explicit five-second illustrative timeline."""
     images = [cv2.imread(str(path)) for path in DEMO_STILLS]
     if any(image is None for image in images):
         raise ValueError("Sample images are unavailable. Upload a recording instead.")
