@@ -1,0 +1,29 @@
+﻿# Virtual environment
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Raw archives & extracted datasets (shared separately via Kaggle links)
+datasets/
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Temporary uploads
+*.tmp
+temp_*.mp4
+temp_*.avi
+
+# Local browser captures and checks
+.impeccable/review/
+
+# Local course package and sample files
+submission/
+assets/demo/
+
+frontend/node_modules/
+frontend/dist/
